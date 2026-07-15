@@ -1,0 +1,6 @@
+# Переменные play LightHouse.
+
+# Архив статики VKCOM/lighthouse с GitHub.
+lighthouse_archive_url: https://github.com/VKCOM/lighthouse/archive/refs/heads/master.zip
+lighthouse_archive_dest: /tmp/lighthouse.zip
+lighthouse_web_root: /var/www/html/lighthouse-master

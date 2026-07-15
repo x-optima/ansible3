@@ -1,0 +1,19 @@
+# Конфигурация Vector: читает локальный лог-файл и отправляет данные в ClickHouse.
+
+[sources.sample_logs]
+type = "file"
+include = ["{{ vector_log_file }}"]
+read_from = "beginning"
+
+[sinks.clickhouse_out]
+type = "clickhouse"
+inputs = ["sample_logs"]
+endpoint = "{{ clickhouse_endpoint }}"
+database = "{{ clickhouse_database }}"
+table = "{{ clickhouse_table }}"
+compression = "gzip"
+
+[sinks.clickhouse_out.auth]
+strategy = "basic"
+user = "{{ clickhouse_user }}"
+password = "{{ clickhouse_password }}"

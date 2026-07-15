@@ -1,0 +1,18 @@
+# Локальный Terraform state и кэш провайдеров — не коммитить.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Секреты и локальные переменные — хранить только на машине разработчика.
+terraform/terraform.tfvars
+terraform/backend.tfvars
+
+# Сгенерированный Ansible inventory (с IP хостов) — пересоздаётся через terraform apply.
+ansible/prod.yml

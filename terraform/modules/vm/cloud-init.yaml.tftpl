@@ -1,0 +1,33 @@
+#cloud-config
+# Cloud-init user-data для виртуальных машин Ansible-проекта.
+# Первая строка файла ОБЯЗАТЕЛЬНО должна быть "#cloud-config" — иначе cloud-init
+# не распознает формат и не выполнит настройку при первом запуске ВМ.
+#
+# Переменные ${vm_user} и ${ssh_public_key} подставляются Terraform из terraform.tfvars.
+
+# Обновить списки пакетов при первом boot (apt update).
+package_update: true
+
+# Базовые пакеты для работы Ansible и модулей apt/get_url на Ubuntu.
+packages:
+  - python3
+  - python3-apt
+  - curl
+  - ca-certificates
+  - gnupg
+  - lsb-release
+
+users:
+  # Сохраняем пользователя по умолчанию образа (если есть), плюс создаём своего.
+  - default
+  - name: ${vm_user}
+    groups: sudo
+    shell: /bin/bash
+    sudo: ["ALL=(ALL) NOPASSWD:ALL"]
+    ssh_authorized_keys:
+      - ${ssh_public_key}
+
+# Команды после установки пакетов — минимальная подготовка хоста.
+runcmd:
+  - timedatectl set-timezone Europe/Moscow
+  - echo "Cloud-init finished for ${vm_user}" > /var/log/cloud-init-ansible-ready.log

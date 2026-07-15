@@ -1,0 +1,32 @@
+# terraform/terraform.tfvars.example
+#
+# Шаблон переменных. Скопируйте в terraform.tfvars и заполните своими данными:
+#   cp terraform.tfvars.example terraform.tfvars
+#
+# Файл terraform.tfvars НЕ коммитится (.gitignore) — в нём cloud_id, folder_id и SSH-ключ.
+
+cloud_id  = "b1gxxxxxxxxxxxxxxxx"
+folder_id = "b1gxxxxxxxxxxxxxxxx"
+
+default_zone = "ru-central1-a"
+
+# JSON-ключ сервисного аккаунта с ролями editor (или набором прав на VPC/Compute).
+service_account_key_file = "~/.authorized_key.json"
+
+project_name = "netology-ansible"
+
+# Публичная часть SSH-ключа (приватный ключ храните локально, не в Git).
+ssh_public_key = "ssh-ed25519 AAAA... user@host"
+
+vm_user         = "yc-user"
+vm_image_family = "ubuntu-2204-lts"
+
+# Ресурсы каждой из трёх ВМ (при необходимости увеличьте для ClickHouse).
+vm_cores         = 2
+vm_memory        = 2
+vm_core_fraction = 20
+vm_disk_size     = 15
+
+# Куда Terraform запишет Ansible inventory после apply.
+ansible_inventory_path         = "../ansible/prod.yml"
+ansible_ssh_private_key_file   = "~/.ssh/id_ed25519"

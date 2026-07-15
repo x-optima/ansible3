@@ -1,0 +1,6 @@
+# Переменные play Vector.
+
+vector_version: "0.34.1"
+vector_config_path: /etc/vector/vector.toml
+vector_log_dir: /var/log/sample
+vector_log_file: /var/log/sample/access.log

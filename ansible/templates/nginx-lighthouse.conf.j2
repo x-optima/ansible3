@@ -1,0 +1,14 @@
+# Nginx: раздача статики LightHouse (VKCOM/lighthouse).
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+
+    root {{ lighthouse_web_root }};
+    index index.html;
+
+    server_name _;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}

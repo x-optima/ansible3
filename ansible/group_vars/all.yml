@@ -1,0 +1,12 @@
+# Общие переменные для всех хостов стека ClickHouse + Vector + LightHouse.
+
+# Учётные данные ClickHouse для Vector и LightHouse.
+clickhouse_user: netology
+clickhouse_password: netology
+
+# База и таблица для логов, которые Vector отправляет в ClickHouse.
+clickhouse_database: logs
+clickhouse_table: vector_logs
+
+# Адрес ClickHouse для Vector (берётся из inventory).
+clickhouse_endpoint: "http://{{ hostvars['clickhouse-01']['ansible_host'] }}:8123"
