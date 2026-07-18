@@ -1,13 +1,6 @@
-# terraform/inventory.tf
-#
-# Автоматическая генерация Ansible inventory prod.yml после terraform apply.
-# Файл создаётся на основе шаблона templates/prod.yml.tftpl и IP-адресов ВМ.
-# Так не нужно вручную копировать IP из консоли Yandex Cloud.
+# Запись списка хостов Ansible в ansible/prod.yml
 
 resource "local_file" "ansible_inventory" {
-  # Провайдер local встроен в Terraform; отдельный блок required_providers не обязателен
-  # для базового использования local_file в современных версиях Terraform.
-
   filename = "${path.module}/${var.ansible_inventory_path}"
 
   content = templatefile("${path.module}/templates/prod.yml.tftpl", {
@@ -19,7 +12,6 @@ resource "local_file" "ansible_inventory" {
     project_name                 = var.project_name
   })
 
-  # Пересоздавать inventory при изменении IP или переменных подключения.
   lifecycle {
     create_before_destroy = true
   }

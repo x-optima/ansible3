@@ -1,11 +1,8 @@
 ---
-# site.yml — домашнее задание «Использование Ansible» (Netology).
-# Компоненты: ClickHouse, Vector, LightHouse на трёх ВМ в Yandex Cloud.
-#
-# Файл инвентаризации: ansible/prod.yml (формируется Terraform).
-# Запуск из каталога ansible/:
-#   cd ansible && ansible-playbook -i prod.yml site.yml --diff
+# Установка ClickHouse, Vector и LightHouse на трёх виртуальных машинах.
+# Список хостов: ansible/prod.yml (его создаёт Terraform).
 
+# 1. ClickHouse — база данных для логов
 - name: Install ClickHouse
   hosts: clickhouse
   become: true
@@ -19,6 +16,7 @@
         enabled: true
 
   tasks:
+    # Пакеты для подключения репозитория ClickHouse
     - name: Install packages for ClickHouse repository
       ansible.builtin.apt:
         name:
@@ -35,6 +33,7 @@
         dest: /tmp/clickhouse-key.gpg
         mode: "0644"
 
+    # command вместо shell — иначе падает на /bin/sh
     - name: Install ClickHouse GPG keyring
       ansible.builtin.command:
         cmd: gpg --dearmor -o /usr/share/keyrings/clickhouse-keyring.gpg /tmp/clickhouse-key.gpg
@@ -54,6 +53,7 @@
         update_cache: true
       notify: Restart clickhouse service
 
+    # Слушать не только localhost, чтобы Vector мог подключиться
     - name: Configure ClickHouse listen address
       ansible.builtin.template:
         src: clickhouse-listen.xml.j2
@@ -94,6 +94,7 @@
       changed_when: create_table.rc == 0
       failed_when: create_table.rc not in [0]
 
+# 2. Vector — читает логи и отправляет их в ClickHouse
 - name: Install Vector
   hosts: vector
   become: true
@@ -128,6 +129,7 @@
         group: root
         mode: "0755"
 
+    # Не перезаписывать файл при повторном запуске
     - name: Create sample log file for Vector
       ansible.builtin.copy:
         dest: "{{ vector_log_file }}"
@@ -153,6 +155,7 @@
         enabled: true
         daemon_reload: true
 
+# 3. Nginx на хосте LightHouse
 - name: Install Nginx
   hosts: lighthouse
   become: true
@@ -174,6 +177,7 @@
         update_cache: true
       notify: Restart nginx service
 
+# 4. LightHouse — веб-интерфейс для ClickHouse
 - name: Install LightHouse
   hosts: lighthouse
   become: true
@@ -200,6 +204,7 @@
         dest: "{{ lighthouse_archive_dest }}"
         mode: "0644"
 
+    # Не распаковывать снова, если файлы уже есть
     - name: Unarchive LightHouse static into web root
       ansible.builtin.unarchive:
         src: "{{ lighthouse_archive_dest }}"

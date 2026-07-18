@@ -1,11 +1,6 @@
 #!/usr/bin/env bash
-# =============================================================================
-# destroy.sh — удаление инфраструктуры проекта
-# =============================================================================
-#
-# Запуск из корня проекта:
-#   cd ~/netology/ansible3 && ./destroy.sh
-#   ./destroy.sh -y
+# Удаляет виртуальные машины в Yandex Cloud.
+# Запуск: ./destroy.sh или ./destroy.sh -y
 
 set -euo pipefail
 
@@ -52,7 +47,7 @@ echo "Текущие outputs (если инфраструктура сущест
 if (cd "${TF_DIR}" && terraform output >/dev/null 2>&1); then
   (cd "${TF_DIR}" && terraform output) || true
 else
-  echo "(выходные значения отсутствуют — state пуст или инфраструктура не создавалась)"
+  echo "(outputs отсутствуют)"
 fi
 echo ""
 

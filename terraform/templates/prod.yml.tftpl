@@ -1,18 +1,9 @@
-# Шаблон Ansible inventory для домашнего задания.
-# Terraform подставляет IP-адреса после создания виртуальных машин.
-#
-# Группы соответствуют play в site.yml:
-#   - clickhouse
-#   - vector
-#   - lighthouse
+# Список хостов для Ansible. IP подставляет Terraform.
 
 all:
   vars:
-    # Пользователь для подключения Ansible (совпадает с vm_user в terraform.tfvars).
     ansible_user: ${ansible_user}
-    # Приватный ключ, парный к ssh_public_key из terraform.tfvars.
     ansible_ssh_private_key_file: ${ansible_ssh_private_key_file}
-    # Отключение проверки host key удобно для учебного окружения с пересозданием ВМ.
     ansible_ssh_common_args: "-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
     project_name: ${project_name}
 

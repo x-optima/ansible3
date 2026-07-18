@@ -1,32 +1,29 @@
-# terraform/modules/vm/variables.tf
-#
-# Входные параметры модуля виртуальной машины.
-# Значения передаются из root-модуля (terraform/vm.tf).
+# Параметры модуля виртуальной машины
 
 variable "vm_name" {
   type        = string
-  description = "Имя виртуальной машины в Yandex Cloud Console."
+  description = "Имя виртуальной машины."
 }
 
 variable "platform_id" {
   type        = string
-  description = "Платформа Compute (standard-v3 — универсальный выбор для учебных ВМ)."
+  description = "Платформа Compute."
   default     = "standard-v3"
 }
 
 variable "zone" {
   type        = string
-  description = "Зона доступности, например ru-central1-a."
+  description = "Зона, например ru-central1-a."
 }
 
 variable "image_family" {
   type        = string
-  description = "Семейство образа ОС для data source yandex_compute_image."
+  description = "Семейство образа ОС."
 }
 
 variable "cores" {
   type        = number
-  description = "Количество vCPU."
+  description = "Количество ядер CPU."
   default     = 2
 }
 
@@ -38,52 +35,52 @@ variable "memory" {
 
 variable "core_fraction" {
   type        = number
-  description = "Гарантированная доля CPU, %."
+  description = "Доля CPU, %."
   default     = 20
 }
 
 variable "disk_size" {
   type        = number
-  description = "Размер загрузочного диска, ГБ."
+  description = "Размер диска, ГБ."
   default     = 15
 }
 
 variable "subnet_id" {
   type        = string
-  description = "ID подсети VPC для сетевого интерфейса ВМ."
+  description = "ID подсети."
 }
 
 variable "nat" {
   type        = bool
-  description = "Назначить публичный IP через NAT (true — для доступа Ansible снаружи)."
+  description = "Назначить публичный IP."
   default     = true
 }
 
 variable "security_group_ids" {
   type        = list(string)
-  description = "Список ID security groups, привязанных к сетевому интерфейсу."
+  description = "Группы правил доступа."
   default     = []
 }
 
 variable "metadata" {
   type        = map(string)
-  description = "Дополнительные metadata (например дублирование ssh-keys)."
+  description = "Дополнительные metadata."
   default     = {}
 }
 
 variable "labels" {
   type        = map(string)
-  description = "Метки Yandex Cloud для фильтрации ресурсов."
+  description = "Метки в консоли Yandex Cloud."
   default     = {}
 }
 
 variable "vm_user" {
   type        = string
-  description = "UNIX-пользователь, создаваемый cloud-init."
+  description = "Пользователь на ВМ."
 }
 
 variable "ssh_public_key" {
   type        = string
-  description = "Публичный SSH-ключ для authorized_keys."
+  description = "Публичный SSH-ключ."
   sensitive   = true
 }

@@ -1,14 +1,7 @@
 #!/usr/bin/env bash
-# =============================================================================
-# deploy.sh — развёртывание инфраструктуры и Ansible-плейбука
-# =============================================================================
-#
-# Запуск из корня проекта:
-#   cd ~/netology/ansible3 && ./deploy.sh
-#
-#   SKIP_TF=1 ./deploy.sh       # только Ansible (инфраструктура уже создана)
-#   SKIP_ANSIBLE=1 ./deploy.sh  # только Terraform
-#   ANSIBLE_CHECK=1 ./deploy.sh # пробный запуск Ansible (--check)
+# Создаёт виртуальные машины и запускает Ansible.
+# Запуск: ./deploy.sh
+# SKIP_TF=1 — только Ansible, SKIP_ANSIBLE=1 — только Terraform
 
 set -euo pipefail
 
@@ -92,7 +85,7 @@ ansible_deploy() {
   }
 
   [[ -f "${INVENTORY}" ]] || {
-    echo "ERROR: файл инвентаризации ${INVENTORY} не найден"
+    echo "ERROR: файл ${INVENTORY} не найден"
     exit 1
   }
 
@@ -145,5 +138,5 @@ echo "=== Готово ==="
 echo "  ClickHouse:  ssh ${SSH_USER}@${CLICKHOUSE_IP}"
 echo "  Vector:      ssh ${SSH_USER}@${VECTOR_IP}"
 echo "  LightHouse:  ssh ${SSH_USER}@${LIGHTHOUSE_IP}"
-echo "  Инвентаризация: ${INVENTORY}"
+echo "  Список хостов: ${INVENTORY}"
 echo "  LightHouse:  ${LIGHTHOUSE_URL}"

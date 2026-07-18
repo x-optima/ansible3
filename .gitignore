@@ -16,3 +16,6 @@ terraform/backend.tfvars
 
 # Сгенерированный Ansible inventory (с IP хостов) — пересоздаётся через terraform apply.
 ansible/prod.yml
+
+# Личные заметки — только локально, не для GitHub.
+LONGRID.md
