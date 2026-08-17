@@ -1,7 +1,8 @@
 # Общие переменные для всех хостов
 
 clickhouse_user: netology
-clickhouse_password: netology
+# пароль стенда задаётся локально, не в git
+clickhouse_password: "{{ lookup('env', 'CLICKHOUSE_PASSWORD') }}"
 
 clickhouse_database: logs
 clickhouse_table: vector_logs
