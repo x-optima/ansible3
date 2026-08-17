@@ -1,13 +1,26 @@
 # Vector: читает файл с логами и пишет в ClickHouse
 
+# Откуда читать: файл, который создаёт Ansible
 [sources.sample_logs]
 type = "file"
 include = ["{{ vector_log_file }}"]
 read_from = "beginning"
 
+# В таблице только message и timestamp — лишние поля убираем
+[transforms.for_clickhouse]
+type = "remap"
+inputs = ["sample_logs"]
+source = '''
+  . = {
+    "message": string!(.message),
+    "timestamp": now()
+  }
+'''
+
+# Куда писать: ClickHouse на другом хосте
 [sinks.clickhouse_out]
 type = "clickhouse"
-inputs = ["sample_logs"]
+inputs = ["for_clickhouse"]
 endpoint = "{{ clickhouse_endpoint }}"
 database = "{{ clickhouse_database }}"
 table = "{{ clickhouse_table }}"

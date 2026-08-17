@@ -1,4 +1,4 @@
-{# Nginx отдаёт статические файлы LightHouse #}
+{# Nginx: статика LightHouse + прокси ClickHouse для браузера #}
 server {
     listen 80 default_server;
     listen [::]:80 default_server;
@@ -7,6 +7,15 @@ server {
     index index.html;
 
     server_name _;
+
+    # Запросы LightHouse к ClickHouse идут сюда — тот же хост, без CORS
+    location /clickhouse/ {
+        proxy_pass {{ clickhouse_proxy_url }}/;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_buffering off;
+    }
 
     location / {
         try_files $uri $uri/ =404;

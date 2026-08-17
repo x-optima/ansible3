@@ -3,3 +3,6 @@
 lighthouse_archive_url: https://github.com/VKCOM/lighthouse/archive/refs/heads/master.zip
 lighthouse_archive_dest: /tmp/lighthouse.zip
 lighthouse_web_root: /var/www/html/lighthouse-master
+
+# Прокси ClickHouse через Nginx — LightHouse в браузере без CORS
+clickhouse_proxy_url: "http://{{ hostvars['clickhouse-01']['ansible_host'] }}:8123"

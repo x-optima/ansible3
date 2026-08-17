@@ -1,0 +1,7 @@
+{# override.conf — переопределяет команду запуска Vector в systemd #}
+{# validate принимает путь к файлу, без флага --config #}
+[Service]
+ExecStartPre=
+ExecStartPre=/usr/bin/vector validate {{ vector_config_path }}
+ExecStart=
+ExecStart=/usr/bin/vector --config {{ vector_config_path }}

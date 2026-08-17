@@ -121,6 +121,16 @@
         state: present
       notify: Restart vector service
 
+    # Пакет кладёт vector.yaml с тестовыми логами — удаляем, иначе наш vector.toml не используется
+    - name: Remove default Vector package config
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: absent
+      loop:
+        - /etc/vector/vector.yaml
+        - /etc/vector/vector.yml
+      notify: Restart vector service
+
     - name: Create directory for sample logs
       ansible.builtin.file:
         path: "{{ vector_log_dir }}"
@@ -145,6 +155,21 @@
         dest: "{{ vector_config_path }}"
         owner: root
         group: root
+        mode: "0644"
+      notify: Restart vector service
+
+    # Каталог для правки unit-файла службы vector
+    - name: Ensure Vector systemd drop-in directory exists
+      ansible.builtin.file:
+        path: /etc/systemd/system/vector.service.d
+        state: directory
+        mode: "0755"
+
+    # Явно указываем путь к vector.toml (по умолчанию systemd запускает vector без --config)
+    - name: Configure Vector systemd unit to use vector.toml
+      ansible.builtin.template:
+        src: vector.service.override.j2
+        dest: /etc/systemd/system/vector.service.d/override.conf
         mode: "0644"
       notify: Restart vector service
 
